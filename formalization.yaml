@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Complete dispersal and mutual invasion at equal fitness"
+  description: >-
+    In the birth-death Moran process on finite connected simple undirected
+    graphs, mutants and residents have equal fitness and use separate graphs
+    to choose offspring destinations. We start with a uniformly placed
+    singleton mutant. If exactly one graph is complete, the fixation
+    probability is strictly above the neutral benchmark 1/n when the mutant
+    graph is complete and strictly below it when the resident graph is
+    complete. We also prove that two connected regular graphs can each
+    yield a probability above 1/n when their type invades the other.
+    For each integer m at least 131072, an explicit pair of isomorphic
+    (m−1)-regular graphs on n = 4m vertices gives both probabilities at
+    least 585/(584n). Lean checks the three answers to the questions in
+    Section 4 of Tkadlec et al. (2023) and the quantitative family theorem.
+  authors: [Bo Cowgill]
+  license: Apache-2.0
+  responsible_maintainers: [Bo Cowgill]
+classification:
+  arxiv: [q-bio.PE, math.PR]
+  msc2020: ["92D15", "60J10", "05C81"]
+sources:
+  - title: "Complete-graph fixation comparisons and mutual invasion on regular graphs"
+    type: original-proof
+    relationship: other
+    note: "The proofs submitted here were developed for this project. Priority across the literature is unknown."
+  - title: "Evolutionary dynamics of mutants that modify population structure"
+    id: "https://doi.org/10.1098/rsif.2023.0355"
+    authors:
+      - Josef Tkadlec
+      - Kamran Kaveh
+      - Krishnendu Chatterjee
+      - Martin A. Nowak
+    type: paper
+    location: "Journal of the Royal Society Interface 20 (2023), 20230355, Section 4"
+    relationship: background
+    note: "Poses the three questions and supplies their evolutionary interpretation."
+    author_endorsement: not-contacted
+  - title: "An extension of the Moran process using type-specific connection graphs"
+    id: "https://arxiv.org/abs/1710.07365"
+    authors:
+      - Themistoklis Melissourgos
+      - Sotiris Nikoletseas
+      - Christoforos Raptopoulos
+      - Paul Spirakis
+    type: paper
+    relationship: background
+    note: "Introduces the type-specific dispersal model."
+    author_endorsement: not-contacted
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/11455"
+    relationship: builds-on
+    note: "Uses the common Moran process and proves the existence statement at revision c754afa08ecb54094dff601c79718f038738fd0a."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/11481"
+    relationship: builds-on
+    note: "Uses the common Moran process and proves both complete-graph inequalities at revision f6937d4381273614a2006fa508584222e0460d4b."
+status:
+  scope: >-
+    The four selected declarations are the two strict complete-graph
+    inequalities, existence of a regular pair, and the explicit isomorphic
+    family with a lower bound in both directions. The graph-choice
+    equilibrium corollary and the limiting multiplier appear as paper
+    proofs in the notes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: "Interactive research, exact and numerical exploration, Lean 4, Mathlib and Comparator."
+  notes: >-
+    Bo Cowgill selected and directed the investigation. Codex developed the
+    proofs and formalization and assembled the reproducible package. The
+    selected mathematical claims are verified by the Lean kernel.
+fidelity:
+  divergences: >-
+    The common model uses uniform singleton placement, equal fitness,
+    and birth-death updating on a common finite vertex set. The theorem
+    about regular pairs answers the source question with a family whose
+    two graphs even have the same degree and are isomorphic. Mutual
+    invasion here concerns fixation probabilities, so the result makes
+    no claim about stable coexistence or evolutionary convergence.
+review:
+  status: self-assessed
+  notes: "The proof and source alignment were checked in the AI-assisted workflow. No independent human review is claimed."
+alignment:
+  statements:
+    - source: "Tkadlec et al. (2023), Section 4, complete resident graph"
+      lean: NeutralCompleteGraph.fixationProbability_lt_complete
+      module: Solution
+      status: proved
+    - source: "Tkadlec et al. (2023), Section 4, complete mutant graph"
+      lean: NeutralCompleteGraph.complete_lt_fixationProbability
+      module: Solution
+      status: proved
+    - source: "Tkadlec et al. (2023), Section 4, two regular graphs"
+      lean: MutualInvasion.exists_mutualInvasion
+      module: Solution
+      status: proved
+    - source: "Explicit four-clique family and quantitative bound"
+      lean: MutualInvasion.mutualInvasion_family
+      module: Solution
+      status: proved
